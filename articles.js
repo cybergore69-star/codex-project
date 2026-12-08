@@ -1,5 +1,36 @@
 window.INSIGHTS = [
 {
+  "id": "john-lennon-imagine-keberanian-membayangkan-damai",
+  "title": "John Lennon dan Keberanian Membayangkan Damai",
+  "excerpt": "Lebih empat dekad selepas kematiannya, “Imagine” masih dinyanyikan ketika dunia berdepan keganasan. Untuk memahami kekuatan lagu itu, kita perlu melihat sumbangan Yoko Ono dan percanggahan dalam hidup Lennon sendiri.",
+  "tags": [
+    "Muzik",
+    "Budaya",
+    "John Lennon",
+    "Yoko Ono"
+  ],
+  "body": [
+    "8 Disember 1980, John Lennon dibunuh di New York. Lebih empat dekad kemudian, apabila perang atau keganasan membuatkan orang susah mencari kata-kata, “Imagine” masih menjadi antara lagu yang dinyanyikan bersama. Bunyi pianonya tenang. Soalan yang dibawanya jauh kurang selesa: kalau sempadan, harta dan agama tidak lagi membahagikan manusia, apakah yang masih membuat kita bermusuh?",
+    "Untuk menjawabnya, kita kena dengar lagu itu tanpa menjadikan Lennon seorang wali. Lelaki yang pernah menyanyi tentang keamanan juga pernah mengakui bahawa dia sendiri melakukan keganasan. Dan lagu yang begitu sinonim dengan namanya lahir daripada kerja seorang seniman lain yang terlalu lama tidak mendapat pengiktirafan setimpal: Yoko Ono.",
+    "## Katil hotel sebagai pentas bantahan",
+    "Pada 1969, ketika Perang Vietnam masih berlangsung, Lennon dan Ono menggunakan perhatian yang datang bersama perkahwinan mereka untuk menganjurkan Bed-In for Peace. Mereka menerima wartawan sambil duduk di atas katil hotel. Di Montreal, mereka merakam “Give Peace a Chance” bersama orang yang berkumpul di bilik itu. Lennon menggunakan perkara yang sudah pasti menarik perhatian media, iaitu hidup seorang bintang pop, untuk bercakap tentang sesuatu yang biasanya dibincangkan oleh ahli politik.",
+    "Tentu sekali, duduk di atas katil tidak menghentikan perang. Yang menarik ialah cara mereka menjadikan penyertaan mudah. Orang ramai tidak perlu menghafal hujah dasar luar untuk turut menyanyi. Siapa pun boleh mengulang seruan lagu itu. Kemudahan tersebut juga ada batasnya: menyanyi bersama ialah satu cara menyatakan pendirian, bukan kerja yang diperlukan selepas orang berhenti menyanyi.",
+    "## Yoko Ono ada dalam cara lagu itu berfikir",
+    "“Imagine”, yang dikeluarkan pada 1971, menggunakan satu cara yang sudah Ono terokai dalam buku Grapefruit: beri pembaca arahan ringkas, kemudian biarkan fikirannya menyiapkan karya itu. Lennon mengakui bahawa buku tersebut memberi ilham dan Ono banyak membantu menulis lirik, tetapi dia tidak memberikan kredit yang sewajarnya ketika itu. Pada 2017, National Music Publishers’ Association mengumumkan bahawa Ono akan berkongsi kredit penulisan lagu itu.",
+    "Mengetahui asal usul ini mengubah cara kita mendengarnya. Lagu itu bukan sekadar Lennon menyampaikan visinya. Kita sedang mendengar satu gagasan seni Ono diterjemahkan ke dalam bentuk yang boleh dinyanyikan oleh orang ramai. Lagu tentang dunia yang lebih adil itu sendiri mengambil masa berdekad-dekad untuk memberi pengiktirafan kepada orang yang membantu membentuknya.",
+    "## Jangan maafkan semuanya kerana satu lagu",
+    "Dalam temu bual Playboy pada 1980, Lennon mengakui bahawa dia pernah memukul wanita dan menyatakan kekesalan. Pengakuan itu tidak membatalkan mudarat yang dialami orang lain. Ia juga tidak patut dijadikan catatan kaki semata-mata supaya kisah seorang tokoh kegemaran kita kekal kemas.",
+    "Pada tahun yang sama, Lennon dan Ono mengeluarkan Double Fantasy, album yang memberi ruang kepada kehidupan bersama, menjadi ibu bapa dan menua. Nilainya bukan sebagai bukti bahawa segala masalah sudah selesai. Album itu menunjukkan betapa jauhnya jarak antara menyuarakan prinsip di hadapan orang ramai dengan mengamalkannya dalam hubungan harian. Jarak itulah yang patut kita perhatikan, pada Lennon dan pada diri sendiri.",
+    "## Apa yang masih tinggal selepas lagu tamat?",
+    "“Imagine” tidak menerangkan bagaimana perang boleh ditamatkan atau bagaimana harta patut diagihkan. Yang dibuatnya lebih sederhana: membolehkan kita membayangkan bahawa aturan yang biasa kita lihat tidak semestinya kekal. Dari situ, kerja sebenar bermula. Kalau kita mahu damai dan adil, siapa yang belum kita dengar? Siapa yang hasil kerjanya kita ambil mudah? Dan apa yang sanggup kita ubah apabila tiada lagi muzik yang mengiringinya?",
+    "## Rujukan",
+    "Rakaman dan latar lagu: <a href='https://www.johnlennon.com/music/singles/give-peace-a-chance/' target='_blank' rel='noopener noreferrer'>Give Peace a Chance</a>; <a href='https://www.johnlennon.com/music/singles/imagine/' target='_blank' rel='noopener noreferrer'>Imagine</a>; <a href='https://www.johnlennon.com/music/albums/double-fantasy/' target='_blank' rel='noopener noreferrer'>Double Fantasy</a>.",
+    "Kredit penulisan: <a href='https://www.nmpa.org/yoko-ono-will-share-credit-for-john-lennons-imagine/' target='_blank' rel='noopener noreferrer'>National Music Publishers’ Association, 2017</a>. Keterangan Lennon sendiri: <a href='https://www.washingtonpost.com/archive/lifestyle/1980/12/10/john-lennon-1940-1980/f9d18a63-236b-43a2-b24e-4bb8d6b22a4c/' target='_blank' rel='noopener noreferrer'>petikan temu bual Playboy, The Washington Post, 1980</a>."
+  ],
+  "fullPage": true,
+  "publishedAt": "2026-12-09"
+},
+{
   "id": "kebangkitan-sentimen-anti-migran-global",
   "title": "Kebangkitan Sentimen Anti Migran Global dan Implikasinya Terhadap Sosioekonomi Serta Hak Asasi Manusia",
   "excerpt": "Dalam dekad kebelakangan ini, perdebatan mengenai migrasi dan suaka telah berkembang daripada isu pengurusan sempadan biasa kepada instrumen mobilisasi politik yang amat berpengaruh di seluruh dunia.",
