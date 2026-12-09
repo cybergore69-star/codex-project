@@ -220,7 +220,7 @@ const renderFeatured = (insight) => {
     cusdisThread.dataset.pageTitle = insight.title;
   }
 
-  if (insight.image) {
+  if (insight.image && !insight.imageInBody) {
     featuredImage.src = toPageAssetPath(insight.image);
     featuredImage.alt = insight.title;
     featuredImage.classList.remove("is-hidden");

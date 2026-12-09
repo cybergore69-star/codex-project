@@ -30,7 +30,9 @@ window.INSIGHTS = [
     "Kredit penulisan: <a href='https://www.nmpa.org/yoko-ono-will-share-credit-for-john-lennons-imagine/' target='_blank' rel='noopener noreferrer'>National Music Publishers’ Association, 2017</a>. Keterangan Lennon sendiri: <a href='https://www.washingtonpost.com/archive/lifestyle/1980/12/10/john-lennon-1940-1980/f9d18a63-236b-43a2-b24e-4bb8d6b22a4c/' target='_blank' rel='noopener noreferrer'>petikan temu bual Playboy, The Washington Post, 1980</a>."
   ],
   "fullPage": true,
-  "publishedAt": "2026-12-09"
+  "publishedAt": "2026-12-09",
+  "image": "beatles-liverpool-rebel-insight.jpeg",
+  "imageInBody": true
 },
 {
   "id": "kebangkitan-sentimen-anti-migran-global",
