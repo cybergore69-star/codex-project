@@ -13,7 +13,10 @@ const featuredShare = document.getElementById("featured-share");
 const cusdisThread = document.getElementById("cusdis_thread");
 const commentsWrap = document.getElementById("comments-wrap");
 const insightList = document.getElementById("insight-list");
-const scrollButtons = document.querySelectorAll("[data-scroll]");
+const categoryFilters = document.getElementById("category-filters");
+const filterStatus = document.getElementById("filter-status");
+const nextSection = document.getElementById("reading-next");
+const nextList = document.getElementById("reading-next-list");
 const bodyInsightId = document.body.dataset.insightId || null;
 const pageAssetPrefix = bodyInsightId ? "../" : "";
 let currentInsightId = null;
@@ -85,7 +88,7 @@ const updateSEO = (insight) => {
   const defaultDescription = site.defaultDescription || "";
   const title = insight && insight.title ? `${insight.title} — ${siteName}` : siteName;
   const description = insight && insight.excerpt ? safeText(insight.excerpt) : defaultDescription;
-  const canonical = insight && insight.id ? `${siteUrl}/${insight.id}.html` : `${siteUrl}/`;
+  const canonical = insight && insight.id ? `${siteUrl}/p/${encodeURIComponent(insight.id)}.html` : `${siteUrl}/`;
   const imageUrl = insight && insight.image
     ? `${siteUrl}/${insight.image.replace(/^\//, "")}`
     : `${siteUrl}/assets/default.jpg`;
@@ -146,23 +149,6 @@ const updateSEO = (insight) => {
   }
 };
 
-function updateMetaTags(insight) {
-  const setMeta = (property, content) => {
-    let el = document.querySelector(`meta[property="${property}"]`);
-    if (!el) {
-      el = document.createElement("meta");
-      el.setAttribute("property", property);
-      document.head.appendChild(el);
-    }
-    el.setAttribute("content", content);
-  };
-  const shareUrl = `${window.location.origin}/p/${insight.id}.html`;
-  setMeta("og:type", "article");
-  setMeta("og:title", insight.title);
-  setMeta("og:description", insight.excerpt);
-  setMeta("og:image", toAbsoluteAssetUrl(insight.image));
-  setMeta("og:url", shareUrl);
-}
 const hideComments = () => {
   if (!commentsWrap) return;
   commentsWrap.classList.add("is-hidden");
@@ -209,8 +195,7 @@ const renderFeatured = (insight) => {
       featuredDate.classList.add("is-hidden");
     }
   }
-  updateMetaTags(insight);
-  updateSEO(insight);
+  if (bodyInsightId) updateSEO(insight);
   hideComments();
 
   if (cusdisThread) {
@@ -220,9 +205,11 @@ const renderFeatured = (insight) => {
     cusdisThread.dataset.pageTitle = insight.title;
   }
 
-  if (insight.image && !insight.imageInBody) {
+  if (insight.image && (!bodyInsightId || !insight.imageInBody)) {
     featuredImage.src = toPageAssetPath(insight.image);
-    featuredImage.alt = insight.title;
+    featuredImage.alt = insight.id === "john-lennon-imagine-keberanian-membayangkan-damai"
+      ? "Afdzal bersama patung The Beatles di Liverpool"
+      : insight.title;
     featuredImage.classList.remove("is-hidden");
   } else {
     featuredImage.removeAttribute("src");
@@ -234,91 +221,90 @@ const renderFeatured = (insight) => {
 };
 
 
-const renderList = (insights) => {
-  insightList.innerHTML = insights
-    .map(
-      (insight) => `
-        <button class="insight-item" data-id="${insight.id}" type="button">
-          <span class="insight-title">${insight.title}</span>
-          <span class="insight-tags">${insight.tags.join(" · ")}</span>
-        </button>
-      `
-    )
-    .join("");
+const articleHref = (insight) => `/p/${encodeURIComponent(insight.id)}.html`;
+const topicGroups = [
+  { label: "Semua" },
+  { label: "AI & Teknologi", tags: ["ai", "teknologi", "pendidikan", "technology", "future of work"] },
+  { label: "Masyarakat", tags: ["masyarakat", "society", "migrasi", "hak asasi manusia", "integrasi", "labour", "work culture"] },
+  { label: "Budaya", tags: ["budaya", "muzik", "books", "buku", "sastera", "culture"] },
+  { label: "Geopolitik", tags: ["geopolitik", "geopolitics", "politik", "keselamatan", "politics"] },
+];
+const normalizedTags = (insight) => insight.tags.map((tag) => tag.trim().toLowerCase());
+const inTopic = (insight, topic) => !topic.tags || normalizedTags(insight).some((tag) => topic.tags.includes(tag));
+
+const renderList = (target, insights) => {
+  target.replaceChildren(...insights.map((insight) => {
+    const link = document.createElement("a");
+    link.className = "insight-item";
+    link.href = articleHref(insight);
+    const title = document.createElement("span");
+    title.className = "insight-title";
+    title.textContent = insight.title;
+    const tags = document.createElement("span");
+    tags.className = "insight-tags";
+    tags.textContent = insight.tags.join(" · ");
+    link.append(title, tags);
+    return link;
+  }));
 };
-const updateInsightQuery = (id) => {
-  if (bodyInsightId) return;
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("insight", id);
-    window.history.replaceState({}, "", url);
-  } catch (error) {
-    console.error(error);
+
+const renderFilters = () => {
+  let selected = 0;
+  const buttons = topicGroups.map((topic, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "category-filter";
+    button.textContent = topic.label;
+    button.setAttribute("aria-pressed", String(index === selected));
+    button.addEventListener("click", () => {
+      buttons[selected].setAttribute("aria-pressed", "false");
+      selected = index;
+      button.setAttribute("aria-pressed", "true");
+      const results = INSIGHTS.filter((insight) => inTopic(insight, topic));
+      renderList(insightList, results);
+      filterStatus.textContent = `${results.length} artikel dalam ${topic.label}.`;
+      if (!results.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-results";
+        empty.textContent = "Belum ada artikel dalam topik ini.";
+        insightList.append(empty);
+      }
+    });
+    return button;
+  });
+  categoryFilters.replaceChildren(...buttons);
+};
+
+const renderRelated = (insight) => {
+  const tags = normalizedTags(insight);
+  const score = (other) =>
+    normalizedTags(other).filter((tag) => tags.includes(tag)).length * 2 +
+    topicGroups.slice(1).filter((topic) => inTopic(insight, topic) && inTopic(other, topic)).length;
+  const related = INSIGHTS.filter((other) => other.id !== insight.id)
+    .sort((a, b) => score(b) - score(a)).slice(0, 3);
+  if (related.length) {
+    renderList(nextList, related);
+    nextSection.hidden = false;
   }
 };
-const getInsightFromQuery = () => {
-  try {
-    const url = new URL(window.location.href);
-    return url.searchParams.get("insight");
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-};
-const setFeaturedById = (id) => {
-  const insight = INSIGHTS.find((item) => item.id === id);
-  if (!insight) return;
-  renderFeatured(insight);
-  updateInsightQuery(insight.id);
-};
+
 featuredCta.addEventListener("click", () => {
-  if (currentInsight && currentInsight.fullPage && bodyInsightId !== currentInsight.id) {
-    window.location.assign(`/p/${currentInsight.id}.html`);
-    return;
-  }
-  const isCollapsed = featuredCta.dataset.state === "collapsed";
-  if (isCollapsed) {
-    featuredBody.classList.remove("is-hidden");
-    featuredCta.textContent = "Collapse";
-    featuredCta.dataset.state = "expanded";
-    showComments(currentInsight);
-  } else {
-    featuredBody.classList.add("is-hidden");
-    featuredCta.textContent = "Read Full Article";
-    featuredCta.dataset.state = "collapsed";
-    hideComments();
-  }
+  if (currentInsight) window.location.assign(articleHref(currentInsight));
 });
 
-insightList.addEventListener("click", (event) => {
-  const item = event.target.closest(".insight-item");
-  if (!item) return;
-  setFeaturedById(item.dataset.id);
-  featuredCta.textContent = "Read Full Article";
-  featuredCta.dataset.state = "collapsed";
-  featuredBody.classList.add("is-hidden");
-  hideComments();
-});
-scrollButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const targetId = button.getAttribute("data-scroll");
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-});
-const initialInsightId = bodyInsightId || getInsightFromQuery();
-const initialInsight = initialInsightId
-  ? INSIGHTS.find((item) => item.id === initialInsightId)
-  : null;
-if (INSIGHTS.length > 0) {
+const initialId = bodyInsightId || new URLSearchParams(window.location.search).get("insight");
+const initialInsight = initialId && INSIGHTS.find((item) => item.id === initialId);
+if (INSIGHTS.length) {
   renderFeatured(initialInsight || INSIGHTS[0]);
-  if (!bodyInsightId && initialInsight) {
-    updateInsightQuery(initialInsight.id);
+  if (bodyInsightId) {
+    featuredBody.classList.remove("is-hidden");
+    featuredCta.classList.add("is-hidden");
+    showComments(currentInsight);
+    renderRelated(currentInsight);
+  } else {
+    renderFilters();
+    renderList(insightList, INSIGHTS);
   }
-  renderList(INSIGHTS);
-  if (bodyInsightId && currentInsight.fullPage) featuredCta.click();
 }
 if (featuredShare) {
   featuredShare.addEventListener("click", async () => {

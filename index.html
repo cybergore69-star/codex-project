@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ms">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://afdzalsalimi.my/" />
     <meta name="description" content="Fikir. Tulis. Gegarkan. Catatan untuk mereka yang masih mahu berfikir." />
-<meta property="og:type" content="article">
+    <meta property="og:type" content="website">
     <meta property="og:title" content="Rebel Insight">
     <meta property="og:description" content="Fikir. Tulis. Gegarkan.">
-    <meta property="og:image" content="assets/default.jpg">
-    <meta property="og:url" content="https://codex-project-zeta.vercel.app/">
+    <meta property="og:image" content="https://afdzalsalimi.my/assets/default.jpg">
+    <meta property="og:url" content="https://afdzalsalimi.my/">
     <meta name="twitter:card" content="summary_large_image">
     <title>Rebel Insight</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,43 +23,35 @@
   </head>
   <body>
     <div class="noise"></div>
-    <header class="hero">
-      <div class="hero-text">
-        <div class="badge">Signal Room</div>
-        <h1>REBEL INSIGHT</h1>
-        <p class="hero-tagline">Fikir. Tulis. Gegarkan.</p>
-        <p class="hero-subtext">Catatan untuk mereka yang masih mahu berfikir.</p>
-        <div class="hero-actions">
-          <button class="cta" data-scroll="latest-insight">Read Articles</button>
-          <button class="ghost" data-scroll="manifesto">Read Manifesto</button>
-        </div>
-        <div class="meta">
-          <span>Zero fluff.</span>
-          <span>All signal.</span>
-          <span>Local-first.</span>
-        </div>
+    <header class="site-header">
+      <div>
+        <a class="site-brand" href="/">REBEL INSIGHT</a>
+        <p class="site-tagline">Fikir. Tulis. Gegarkan.</p>
       </div>
-      <div class="hero-photo">
-        <img src="assets/photo.jpg" alt="Author portrait" />
-        <div class="photo-tag">Author</div>
-      </div>
+      <nav class="site-nav" aria-label="Menu utama">
+        <a href="/#artikel">Artikel</a>
+        <a href="/#manifesto">Manifesto</a>
+      </nav>
     </header>
 
     <main>
-      <section id="latest-insight" class="panel">
-        <div class="panel-header">
-          <h2>Latest Insight</h2>
-          <p>
-            Pandangan, strategi, dan catatan dari lapangan.
-          </p>
+      <section id="latest-insight" class="panel editorial-panel">
+        <div class="panel-header latest-label">
+          <h2>Artikel Terbaru</h2>
         </div>
+        <a class="article-back" href="/#artikel">← Semua artikel</a>
         <article class="article" id="featured-article">
-          <div class="article-tags" id="featured-tags"></div>
-          <p id="featured-date" class="article-published is-hidden"></p>
-          <img id="featured-image" class="article-cover is-hidden" alt="" loading="lazy" />
-          <h3 id="featured-title"></h3>
-          <button class="ghost" type="button" id="featured-share">Share</button>
+          <div class="feature-meta">
+            <div class="article-tags" id="featured-tags"></div>
+            <p id="featured-date" class="article-published is-hidden"></p>
+          </div>
+          <h1 id="featured-title"></h1>
+          <img id="featured-image" class="article-cover is-hidden" alt="" decoding="async" />
           <p id="featured-excerpt"></p>
+          <div class="article-actions">
+            <button class="cta" type="button" id="featured-cta">Baca Artikel</button>
+            <button class="ghost" type="button" id="featured-share">Kongsi</button>
+          </div>
           <div id="featured-body" class="article-body is-hidden"></div>
           <div id="comments-wrap" class="comments-wrap is-hidden">
             <div class="comments-head">
@@ -74,11 +66,25 @@
               data-page-title=""
             ></div>
           </div>
-<button class="cta" type="button" id="featured-cta">Read Full Article</button>
         </article>
-        <div class="panel-list">
-          <h3 class="panel-subtitle">All Insights</h3>
+        <section class="reading-next" id="reading-next" aria-labelledby="reading-next-title" hidden>
+          <h2 class="panel-subtitle" id="reading-next-title">Baca Seterusnya</h2>
+          <div class="insight-list" id="reading-next-list"></div>
+          <a class="back-to-list" href="/#artikel">Lihat semua artikel →</a>
+        </section>
+        <section class="panel-list" id="artikel" aria-labelledby="article-list-title">
+          <h2 class="panel-subtitle" id="article-list-title">Semua Artikel</h2>
+          <div id="category-filters" class="category-filters" role="group" aria-label="Tapis mengikut topik"></div>
+          <p id="filter-status" class="screen-reader-only" role="status"></p>
           <div class="insight-list" id="insight-list"></div>
+        </section>
+      </section>
+
+      <section class="author-note" aria-label="Tentang penulis">
+        <img src="assets/photo.jpg" alt="" width="80" height="80" loading="lazy" />
+        <div>
+          <h2>Tentang Penulis</h2>
+          <p>Catatan Afdzal Salimi untuk mereka yang masih mahu berfikir.</p>
         </div>
       </section>
 
