@@ -167,16 +167,7 @@ const showComments = (insight) => {
     cusdisThread.dataset.pageUrl = pageUrl;
     cusdisThread.dataset.pageTitle = activeInsight.title;
   }
-  if (window.CUSDIS && window.CUSDIS.renderTo) {
-    window.CUSDIS.renderTo('#cusdis_thread', {
-      appId: 'd1553e79-6dcc-4ea7-b641-ed4566b04fef',
-      pageId: activeInsight.id,
-      pageUrl: `${location.origin}/p/${activeInsight.id}.html`,
-      pageTitle: activeInsight.title
-    });
-  } else if (window.CUSDIS && window.CUSDIS.initial) {
-    window.CUSDIS.initial();
-  }
+
 };
 
 const renderFeatured = (insight) => {
@@ -232,6 +223,12 @@ const topicGroups = [
 const normalizedTags = (insight) => insight.tags.map((tag) => tag.trim().toLowerCase());
 const inTopic = (insight, topic) => !topic.tags || normalizedTags(insight).some((tag) => topic.tags.includes(tag));
 
+const readableTitles = {
+  "dari-radio-ke-ai-setiap-teknologi-baru-pernah-dianggap-akan-merosakkan-pendidikan": "Dari Radio ke AI: Setiap Teknologi Baru Pernah Dianggap Akan Merosakkan Pendidikan",
+  "25-tahun-selepas-9-11-drone-ai-keganasan": "25 Tahun Selepas 9/11: Bila Drone dan AI Mengubah Wajah Keganasan",
+  "lord-of-the-flies-bila-fear-mengalahkan-reason": "Lord of the Flies: Bila Fear Mengalahkan Reason",
+};
+
 const renderList = (target, insights) => {
   target.replaceChildren(...insights.map((insight) => {
     const link = document.createElement("a");
@@ -239,7 +236,7 @@ const renderList = (target, insights) => {
     link.href = articleHref(insight);
     const title = document.createElement("span");
     title.className = "insight-title";
-    title.textContent = insight.title;
+    title.textContent = readableTitles[insight.id] || insight.title;
     const tags = document.createElement("span");
     tags.className = "insight-tags";
     tags.textContent = insight.tags.join(" · ");
@@ -299,8 +296,8 @@ if (INSIGHTS.length) {
   if (bodyInsightId) {
     featuredBody.classList.remove("is-hidden");
     featuredCta.classList.add("is-hidden");
-    showComments(currentInsight);
     renderRelated(currentInsight);
+    showComments(currentInsight);
   } else {
     renderFilters();
     renderList(insightList, INSIGHTS);
