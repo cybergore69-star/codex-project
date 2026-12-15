@@ -20,9 +20,53 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      body:not([data-insight-id]) .site-header,
+      body[data-insight-id] .homepage-hero { display: none; }
+      .homepage-hero .hero-actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 12px 22px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: 13.333px;
+        line-height: normal;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .homepage-hero .hero-actions a:focus-visible {
+        outline: 2px solid var(--neon);
+        outline-offset: 4px;
+      }
+      @media (max-width: 375px) {
+        .homepage-hero .hero-text h1 { font-size: clamp(2.45rem, 13vw, 3.2rem); }
+      }
+    </style>
   </head>
   <body>
     <div class="noise"></div>
+    <header class="hero homepage-hero">
+      <div class="hero-text">
+        <div class="badge">Signal Room</div>
+        <h1>REBEL INSIGHT</h1>
+        <p class="hero-tagline">Fikir. Tulis. Gegarkan.</p>
+        <p class="hero-subtext">Catatan untuk mereka yang masih mahu berfikir.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#artikel">Read Articles</a>
+          <a class="ghost" href="#manifesto">Read Manifesto</a>
+        </div>
+        <div class="meta">
+          <span>Zero fluff.</span>
+          <span>All signal.</span>
+          <span>Local-first.</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/photo.jpg" alt="Afdzal Salimi, penulis Rebel Insight" />
+        <div class="photo-tag">Author</div>
+      </div>
+    </header>
     <header class="site-header">
       <div>
         <a class="site-brand" href="/">REBEL INSIGHT</a>
@@ -78,14 +122,6 @@
           <p id="filter-status" class="screen-reader-only" role="status"></p>
           <div class="insight-list" id="insight-list"></div>
         </section>
-      </section>
-
-      <section class="author-note" aria-label="Tentang penulis">
-        <img src="assets/photo.jpg" alt="" width="80" height="80" loading="lazy" />
-        <div>
-          <h2>Tentang Penulis</h2>
-          <p>Catatan Afdzal Salimi untuk mereka yang masih mahu berfikir.</p>
-        </div>
       </section>
 
       <section class="split">
