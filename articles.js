@@ -1,5 +1,35 @@
 window.INSIGHTS = [
 {
+  "id": "ai-dah-laju-siapa-nak-semak-jawapan-dia",
+  "title": "AI Dah Laju. Siapa Nak Semak Jawapan Dia?",
+  "excerpt": "Seorang pengasas Anthropic kata manusia dah mula tak mampu kejar AI. Kisah satu bukti matematik tunjuk kenapa dakwaan itu patut diambil serius, tapi bukan ditelan bulat-bulat.",
+  "tags": [
+    "AI",
+    "Teknologi",
+    "Matematik",
+    "Masyarakat"
+  ],
+  "body": [
+    "<span style='display:block;margin:0 auto 1.5rem;text-align:center'><img src='/rebel-insight-ai-dah-laju-cover.jpg' alt='Seorang penyelidik berdiri di depan dinding papan hitam yang penuh dengan catatan matematik, diterangi cahaya merah. ' width='1672' height='941' style='display:block;width:100%;height:auto;border-radius:12px'><span style='display:block;margin-top:.55rem'>Ilustrasi AI untuk Rebel Insight.</span></span>",
+    "Bayangkan orang hantar satu bukti matematik untuk masalah yang dah buat pakar garu kepala sejak 1859. Komputer boleh semak langkah-langkahnya. Tapi bila kita tanya, “Macam mana idea ni boleh menjadi?”, pakar pun masih perlukan masa untuk hadam.",
+    "Itulah cerita yang buat aku berhenti scroll. Dalam <a href=\"https://www.bbc.co.uk/news/articles/cq1436k00yvlo\">laporan Zoe Kleinman untuk BBC</a>, Jack Clark, salah seorang pengasas Anthropic, kata syarikatnya percaya kita dah masuk fasa yang dia panggil <em>singularity</em>. Bagi Clark, AI mula membantu menghasilkan penemuan lebih laju daripada kemampuan manusia memahaminya.",
+    "Aku faham kenapa dia kata macam tu. Tapi “manusia ambil masa nak faham” dan “manusia dah tak mampu kawal” ialah dua dakwaan yang sangat berbeza.",
+    "## Komputer dah semak. Kenapa pakar masih nak tengok?",
+    "Pada 20 November 2026, ahli matematik Levent Alpöge mengumumkan bukti untuk Hipotesis Riemann, masalah lama tentang corak taburan nombor perdana. Dia menggunakan Claude dalam kerja itu. Dalam <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">kenyataan 4 Disember</a>, Clay Mathematics Institute menyambut pengumuman tentang bukti yang telah disemak secara formal dan menegaskan bahawa penilaian akan berjalan dengan teliti. Jadi kita dah lebih jauh daripada sekadar AI kata “aku dah jumpa jawapan”, tapi belum wajar anggap penilaian Clay dah selesai.",
+    "Semakan formal boleh menguji sama ada setiap langkah ikut peraturan matematik yang ditetapkan. Pakar masih nak tahu sama ada benda yang dibuktikan itu memang soalan asal, apa idea yang membuatkan bukti itu berjaya, dan sama ada kaedah itu berguna untuk masalah lain. Soalan terakhir tu penting. Kadang-kadang cara kita sampai ke jawapan lebih berharga daripada jawapan itu sendiri.",
+    "Dan tak, ini bukan bermaksud kata laluan bank kau tiba-tiba boleh dipecahkan. Bukti tentang taburan nombor perdana tak dengan sendirinya memberi kita cara pantas untuk memecahkan penyulitan.",
+    "## AI pandai buat satu benda. Itu belum bermakna ia boleh buat semuanya.",
+    "Orang guna perkataan <em>singularity</em> dengan maksud yang berbeza. Clark bercakap tentang kelajuan penemuan. Ada yang guna istilah itu untuk senario lebih jauh: AI membina versi dirinya yang lebih pintar, versi itu pula membina versi seterusnya, dan proses itu berulang tanpa manusia memandu setiap pusingan. Itulah <em>recursive self-improvement</em>. Kisah Riemann tak membuktikan proses itu dah bermula. Yang kita nampak di sini ialah ahli matematik bekerja dengan AI, dan hasilnya masih dinilai.",
+    "## Kelajuan bukan bahagian yang paling merisaukan",
+    "Yang lebih dekat dengan hidup kita: bayangkan satu pejabat guna AI untuk draf 50 laporan sebelum tengah hari. Pengurus pula cuma sempat semak lima. Bila laporan ke-37 silap tafsir data, siapa yang perasan? Dan kalau keputusan dah dibuat berdasarkan laporan tu, siapa yang boleh betulkan?",
+    "Aku nak AI bantu orang buat kerja lebih cepat. Tapi bila jawapan itu masuk dalam keputusan yang beri kesan pada orang lain, mesti ada orang yang boleh tunjuk sumbernya, pertikaikan isinya dan betulkan kalau salah. Sebelum sibuk tanya sama ada <em>singularity</em> dah bermula, aku nak tahu satu benda dulu: bila AI beri jawapan yang nampak meyakinkan, siapa yang ada masa dan kuasa untuk kata, “Kejap, kita semak dulu”?"
+  ],
+  "publishedAt": "2026-12-16",
+  "image": "rebel-insight-ai-dah-laju-cover.jpg",
+  "imageInBody": true,
+  "fullPage": true
+},
+{
   "id": "john-lennon-imagine-keberanian-membayangkan-damai",
   "title": "John Lennon dan Keberanian Membayangkan Damai",
   "excerpt": "Lebih empat dekad selepas kematiannya, “Imagine” masih dinyanyikan ketika dunia berdepan keganasan. Untuk memahami kekuatan lagu itu, kita perlu melihat sumbangan Yoko Ono dan percanggahan dalam hidup Lennon sendiri.",
