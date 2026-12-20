@@ -2,7 +2,7 @@
   --black: #0b0b0b;
   --white: #f5f2e9;
   --red: #ff2d2d;
-  --neon: #c8ff2e;
+  --neon: #ffb666;
   --pink: #ff5ca9;
   --gray: #1a1a1a;
   --shadow: rgba(0, 0, 0, 0.35);
@@ -513,7 +513,7 @@ footer {
 #featured-article .article-body .pull-quote {
   margin: 32px 0;
   padding: clamp(18px, 4vw, 32px);
-  background: var(--neon, #c8ff2e);
+  background: var(--neon, #ffb666);
   border-left: 8px solid var(--red, #ff2d2d);
   box-shadow: 6px 6px 0 var(--pink, #ff5ca9);
   font-family: "Permanent Marker", cursive;
@@ -697,7 +697,7 @@ body[data-insight-id] .article-back {
   border-radius: 8px;
   padding: 14px 16px;
 }
-.insight-item:hover { border-color: var(--neon); background: #191b13; }
+.insight-item:hover { border-color: var(--neon); background: #211913; }
 .insight-title {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1.06rem;
