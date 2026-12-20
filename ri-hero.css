@@ -40,3 +40,12 @@ body:not([data-insight-id])>.hero.homepage-hero{display:none}
 }
 @media(max-width:360px){.ri-hero h1{font-size:39px}.ri-wordmark{font-size:19px}.ri-content{margin-inline:18px}.ri-footer{margin-inline:18px}.ri-motion{gap:5px}}
 @media(prefers-reduced-motion:reduce){.ri-reveal,.ri-scroll span{animation:none}.ri-media{transform:none}.ri-hero .ri-cta{transition:none}}
+
+/* Restore Rebel Insight's punk-editorial identity without obscuring the video. */
+.ri-wordmark{font-family:"Space Mono",ui-monospace,monospace;font-size:clamp(18px,1.85vw,26px);font-weight:700;letter-spacing:.13em;line-height:1.2}
+.ri-wordmark span{margin-left:.2em}
+.ri-eyebrow{position:relative;display:inline-block;font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-style:italic;font-size:13px;line-height:1.35;letter-spacing:.13em;color:var(--ri-amber)}
+.ri-eyebrow span{display:none}
+.ri-eyebrow::after{content:"";position:absolute;left:0;bottom:-7px;width:112px;height:4px;background:currentColor;clip-path:polygon(0 40%,27% 22%,62% 38%,100% 0,91% 65%,52% 73%,18% 94%,0 80%);transform:rotate(-1.5deg);pointer-events:none}
+@media(max-width:680px){.ri-wordmark{font-size:clamp(15px,4.1vw,20px);letter-spacing:.08em}.ri-eyebrow{font-size:11px;letter-spacing:.1em;margin-bottom:18px}.ri-eyebrow::after{width:83px;bottom:-5px}}
+@media(max-width:360px){.ri-wordmark{font-size:14px;letter-spacing:.065em}.ri-nav nav{gap:8px;font-size:11px}}
