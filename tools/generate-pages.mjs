@@ -88,7 +88,8 @@ const generateArticlePage = (indexHtml, insight, site) => {
   const title = `${insight.title} — ${site.name}`;
   const description = insight.excerpt || defaultDescription;
 
-  let page = indexHtml;
+  // Strip homepage-only cinematic markup and assets from article pages.
+  let page = indexHtml.replace(/<!-- RI_CINEMATIC_START -->[\s\S]*?<!-- RI_CINEMATIC_END -->\n/g, "");
   page = page.replace("<body>", `<body data-insight-id="${escapeAttr(insight.id)}">`);
   page = page.replace('href="styles.css"', 'href="../styles.css"');
   page = page.replace('src="seo.config.js"', 'src="../seo.config.js"');
