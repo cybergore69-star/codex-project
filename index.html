@@ -43,6 +43,7 @@
         .homepage-hero .hero-text h1 { font-size: clamp(2.45rem, 13vw, 3.2rem); }
       }
 
+      body[data-insight-id] .flux-cover { display: contents; }
       /* Homepage-only featured card; author banner and article pages stay unchanged. */
       body:not([data-insight-id]) .latest-label h2 { color: #f1b688; }
       body:not([data-insight-id]) #featured-article.flux-card {
@@ -54,32 +55,32 @@
         grid-template-areas: "cover" "meta" "title" "summary" "actions";
         gap: 15px; padding: clamp(20px,4vw,54px);
       }
-      .flux-card .flux-cover { grid-area: cover; position: relative; overflow: hidden; min-width: 0; }
-      .flux-card .flux-cover:has(.is-hidden) { display: none; }
+      body:not([data-insight-id]) .flux-card .flux-cover { grid-area: cover; position: relative; overflow: hidden; min-width: 0; }
+      body:not([data-insight-id]) .flux-card .flux-cover:has(.is-hidden) { display: none; }
       body:not([data-insight-id]) #featured-article.flux-card .flux-cover img {
         width: 100%; max-height: none; height: 100%; object-fit: cover;
         object-position: center 44%; border-radius: 0; border: 0;
         aspect-ratio: 2.05; filter: saturate(.85);
       }
-      .flux-cover::before {
+      body:not([data-insight-id]) .flux-cover::before {
         position: absolute; content: ""; z-index: 1; inset: -12% -35%; pointer-events: none; opacity: 0;
         background: linear-gradient(110deg, transparent 36%,#ffb86580 49%,#ff7b3644 55%,transparent 65%);
         mix-blend-mode: screen;
       }
-      .flux-card .feature-meta { grid-area: meta; }
-      .flux-card .article-tags { color: #f1b688; }
-      #featured-article.flux-card #featured-title {
+      body:not([data-insight-id]) .flux-card .feature-meta { grid-area: meta; }
+      body:not([data-insight-id]) .flux-card .article-tags { color: #f1b688; }
+      body:not([data-insight-id]) #featured-article.flux-card #featured-title {
         grid-area: title; color: #fff4e8; font: 600 clamp(2rem,5vw,4.4rem)/1.02 Georgia,serif;
         letter-spacing: -.045em; margin: 0; overflow-wrap: break-word;
       }
       body:not([data-insight-id]) #featured-article.flux-card #featured-excerpt {
         grid-area: summary; color: #e2d0c5; max-width: 51ch; display: block; overflow: visible;
       }
-      .flux-card .article-actions { grid-area: actions; }
-      .flux-card .article-actions .cta {
+      body:not([data-insight-id]) .flux-card .article-actions { grid-area: actions; }
+      body:not([data-insight-id]) .flux-card .article-actions .cta {
         background:#f0af81; color:#160d08; box-shadow:none; border-radius:8px; border:1px solid #f5bb90;
       }
-      .flux-card .article-actions .cta:hover { background:#ffd1ac; }
+      body:not([data-insight-id]) .flux-card .article-actions .cta:hover { background:#ffd1ac; }
       @media (min-width:800px) {
         body:not([data-insight-id]) #featured-article.flux-card {
           grid-template-areas:"meta" "title" "summary" "actions";
@@ -89,24 +90,24 @@
           position:absolute; inset:0 0 0 38%; z-index:-2; grid-area:auto;
         }
         body:not([data-insight-id]) #featured-article.flux-card .flux-cover img { aspect-ratio:auto; }
-        #featured-article.flux-card::after {
+        body:not([data-insight-id]) #featured-article.flux-card::after {
           content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
           background:linear-gradient(90deg,#110f0e 5%,#17110f 27%,#1a120fc9 47%,#27160b26 81%),linear-gradient(0deg,#110e0c80,transparent 55%);
         }
-        #featured-article.flux-card #featured-title { max-width: min(65%,17ch); }
+        body:not([data-insight-id]) #featured-article.flux-card #featured-title { max-width: min(65%,17ch); }
       }
       @media (max-width:799px) {
-        .flux-card .flux-cover { margin: calc(-1 * clamp(20px,4vw,54px)) calc(-1 * clamp(20px,4vw,54px)) 0; }
-        .flux-cover::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#211411,transparent 55%); pointer-events:none; }
+        body:not([data-insight-id]) .flux-card .flux-cover { margin: calc(-1 * clamp(20px,4vw,54px)) calc(-1 * clamp(20px,4vw,54px)) 0; }
+        body:not([data-insight-id]) .flux-cover::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#211411,transparent 55%); pointer-events:none; }
       }
       @media(prefers-reduced-motion:no-preference) {
-        .flux-card[data-flux-motion="play"] .flux-cover img { animation: riFluxZoom 1.4s ease-out both; }
-        .flux-card[data-flux-motion="play"] .flux-cover::before { animation: riFluxLight 1.3s ease-out both; }
-        .flux-card[data-flux-motion="play"] :is(.feature-meta,#featured-title,#featured-excerpt,.article-actions) { animation:riFluxRise .72s cubic-bezier(.17,.78,.24,1) both; }
-        .flux-card[data-flux-motion="play"] #featured-title { animation-delay:.18s; }
-        .flux-card[data-flux-motion="play"] #featured-excerpt { animation-delay:.3s; }
-        .flux-card[data-flux-motion="play"] .article-actions { animation-delay:.42s; }
-        .flux-card:focus-within :is(.feature-meta,#featured-title,#featured-excerpt,.article-actions) { animation:none !important; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] .flux-cover img { animation: riFluxZoom 1.4s ease-out both; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] .flux-cover::before { animation: riFluxLight 1.3s ease-out both; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] :is(.feature-meta,#featured-title,#featured-excerpt,.article-actions) { animation:riFluxRise .72s cubic-bezier(.17,.78,.24,1) both; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] #featured-title { animation-delay:.18s; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] #featured-excerpt { animation-delay:.3s; }
+        body:not([data-insight-id]) .flux-card[data-flux-motion="play"] .article-actions { animation-delay:.42s; }
+        body:not([data-insight-id]) .flux-card:focus-within :is(.feature-meta,#featured-title,#featured-excerpt,.article-actions) { animation:none !important; }
       }
       @keyframes riFluxZoom { from { opacity:.6; transform:scale(1.13); } to { opacity:1; transform:scale(1); } }
       @keyframes riFluxLight { 0% { opacity:0; transform:translateX(-65%); } 24% { opacity:.9; } 75% { opacity:.75; } 100% { opacity:0; transform:translateX(65%); } }
@@ -154,14 +155,14 @@
         </div>
         <a class="article-back" href="/#artikel">← Semua artikel</a>
         <article class="article flux-card" id="featured-article">
-          <div class="flux-cover">
-            <img id="featured-image" class="article-cover is-hidden" alt="" decoding="async" />
-          </div>
           <div class="feature-meta">
             <div class="article-tags" id="featured-tags"></div>
             <p id="featured-date" class="article-published is-hidden"></p>
           </div>
           <h1 id="featured-title"></h1>
+          <div class="flux-cover">
+            <img id="featured-image" class="article-cover is-hidden" alt="" decoding="async" />
+          </div>
           <p id="featured-excerpt"></p>
           <div class="article-actions">
             <button class="cta" type="button" id="featured-cta">Baca Artikel</button>
