@@ -18,10 +18,10 @@ window.INSIGHTS = [
     "Masing-masing mempunyai pandangan tentang satu sama lain. Namun, berapa ramai yang benar-benar pernah duduk bersama dan cuba memahami perbezaan tersebut?",
     "Di Oxford, England, dua manusia memilih pendekatan yang berbeza. Mereka tidak berdebat di televisyen, tidak bertikam lidah di media sosial dan tidak cuba membuktikan siapa lebih hebat.",
     "Sebaliknya, mereka duduk bersama, minum teh dan mempelajari Al-Quran selama setahun.",
-    "Seorang ialah Carla Power, wartawan Amerika yang berpegang kepada feminisme dan dibesarkan dalam keluarga sekular. Seorang lagi ialah Sheikh Mohammad Akram Nadwi, ulama tradisional dari India yang menghabiskan sebahagian besar hidupnya mendalami ilmu agama.",
+    "Salah seorang ialah Carla Power, wartawan Amerika yang berpegang kepada feminisme dan dibesarkan dalam keluarga sekular. Seorang lagi ialah Sheikh Mohammad Akram Nadwi, ulama tradisional dari India yang menghabiskan sebahagian besar hidupnya mendalami ilmu agama.",
     "Daripada pertemuan itu lahirlah sebuah buku bertajuk <em>If the Oceans Were Ink: An Unlikely Friendship and a Journey to the Heart of the Quran</em>, yang kemudiannya menjadi finalis Hadiah Pulitzer.",
     "Buku ini bukan sekadar tentang Islam atau Al-Quran. Ia juga tentang persahabatan, keberanian mempersoalkan kepercayaan sendiri dan kesediaan memahami manusia yang melihat dunia secara berbeza.",
-    "<span style='display:block;margin:1.4rem auto;max-width:420px;text-align:center'><img src='/rebel-insight-if-the-oceans-were-ink.jpeg' alt='Kulit buku If the Oceans Were Ink karya Carla Power' width='1536' height='2048' loading='lazy' style='display:block;width:100%;height:auto;border-radius:12px'><span style='display:block;margin-top:.55rem'>If the Oceans Were Ink, karya Carla Power.</span></span>",
+    "<span style='display:block;margin:1.4rem auto;max-width:420px;text-align:center'><img src='/rebel-insight-ktm-oceans-ink.webp' alt='Ilustrasi Afdzal Salimi memegang buku If the Oceans Were Ink sambil menikmati kopi di stesen KTM' width='1086' height='1448' loading='lazy' style='display:block;width:100%;height:auto;border-radius:12px'><span style='display:block;margin-top:.55rem'>Ilustrasi penulis bersama buku If the Oceans Were Ink, karya Carla Power, di stesen KTM.</span></span>",
     "## 1. Carla Power: Mengenali Umat Islam, Tetapi Belum Mengenali Al-Quran",
     "Carla Power bukanlah seseorang yang asing dengan dunia Islam.",
     "Sejak kecil, beliau sering mengikuti keluarganya mengembara ke pelbagai negara, termasuk Iran, Afghanistan, India dan Mesir. Pengalaman tersebut membolehkannya melihat sendiri kehidupan masyarakat yang berbeza daripada masyarakat Amerika.",
@@ -1047,4 +1047,3 @@ window.INSIGHTS = [
     ],
   },
 ];
-
