@@ -113,9 +113,35 @@
       @keyframes riFluxLight { 0% { opacity:0; transform:translateX(-65%); } 24% { opacity:.9; } 75% { opacity:.75; } 100% { opacity:0; transform:translateX(65%); } }
       @keyframes riFluxRise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
     </style>
+<!-- RI_CINEMATIC_START -->    <link rel="stylesheet" href="/ri-hero.css" />
+<!-- RI_CINEMATIC_END -->
   </head>
   <body>
     <div class="noise"></div>
+<!-- RI_CINEMATIC_START -->
+    <section class="ri-hero" aria-labelledby="ri-title">
+      <div class="ri-nav">
+        <a class="ri-wordmark" href="/" aria-label="Rebel Insight home">REBEL<span>INSIGHT</span><i>.</i></a>
+        <nav aria-label="Menu utama"><a href="#artikel">Articles</a><a href="#manifesto">Manifesto</a></nav>
+      </div>
+      <div class="ri-media" aria-hidden="true">
+        <video id="ri-video" autoplay muted loop playsinline preload="metadata" poster="/ri-hero-poster.jpg">
+          <source src="/ri-hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="ri-shade" aria-hidden="true"></div>
+      <div class="ri-content">
+        <p class="ri-eyebrow ri-reveal" style="--delay:.12s"><span></span> INDEPENDENT THOUGHT</p>
+        <h1 id="ri-title"><span class="ri-reveal" style="--delay:.35s">Question<br>Everything.</span><span class="ri-amber ri-reveal" style="--delay:.7s">Think Beyond.</span></h1>
+        <p class="ri-intro ri-reveal" style="--delay:1s">Exploring humanity, technology, society and the ideas that challenge conventional thinking.</p>
+        <a class="ri-cta ri-reveal" style="--delay:1.25s" href="#artikel">Explore Insights <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="ri-footer">
+        <a href="#latest-insight" class="ri-scroll"><span aria-hidden="true">↓</span> Scroll to discover</a>
+        <button class="ri-motion" type="button" id="ri-motion-toggle" aria-label="Pause background video"><span class="ri-motion-icon" aria-hidden="true">Ⅱ</span><span class="ri-motion-label">Pause motion</span></button>
+      </div>
+    </section>
+<!-- RI_CINEMATIC_END -->
     <header class="hero homepage-hero">
       <div class="hero-text">
         <div class="badge">Signal Room</div>
@@ -196,6 +222,12 @@
         </section>
       </section>
 
+<!-- RI_CINEMATIC_START -->
+      <section class="ri-author" aria-label="Tentang penulis">
+        <img src="assets/photo.jpg" alt="Afdzal Salimi, penulis Rebel Insight" loading="lazy" />
+        <div><h2>Fikir. Tulis. Gegarkan.</h2><p>Catatan untuk mereka yang masih mahu berfikir.</p></div>
+      </section>
+<!-- RI_CINEMATIC_END -->
       <section class="split">
         <div class="split-block">
           <h2>Core Beliefs</h2>
@@ -263,5 +295,7 @@
       })();
     </script>
     <script defer src="https://cusdis.com/js/cusdis.es.js"></script>
+<!-- RI_CINEMATIC_START -->    <script src="/ri-hero.js"></script>
+<!-- RI_CINEMATIC_END -->
 </body>
 </html>
