@@ -82,20 +82,36 @@
         background:#f0af81; color:#160d08; box-shadow:none; border-radius:8px; border:1px solid #f5bb90;
       }
       body:not([data-insight-id]) .flux-card .article-actions .cta:hover { background:#ffd1ac; }
+      /* Desktop only: full-width headline column and uncropped image. */
       @media (min-width:800px) {
         body:not([data-insight-id]) #featured-article.flux-card {
+          grid-template-columns:minmax(0,1fr);
           grid-template-areas:"meta" "title" "summary" "actions";
-          align-content:center; min-height:390px;
+          align-content:center; align-items:center; min-height:0;
+          gap:16px; padding:clamp(24px,3vw,42px);
+        }
+        body:not([data-insight-id]) #featured-article.flux-card:has(.article-cover:not(.is-hidden)) {
+          grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+          grid-template-areas:"meta cover" "title cover" "summary cover" "actions cover";
+          column-gap:clamp(24px,3vw,40px);
         }
         body:not([data-insight-id]) #featured-article.flux-card .flux-cover {
-          position:absolute; inset:0 0 0 38%; z-index:-2; grid-area:auto;
+          position:relative; inset:auto; z-index:0; grid-area:cover;
+          align-self:center; width:100%; min-width:0; border-radius:12px;
         }
-        body:not([data-insight-id]) #featured-article.flux-card .flux-cover img { aspect-ratio:auto; }
-        body:not([data-insight-id]) #featured-article.flux-card::after {
-          content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-          background:linear-gradient(90deg,#110f0e 5%,#17110f 27%,#1a120fc9 47%,#27160b26 81%),linear-gradient(0deg,#110e0c80,transparent 55%);
+        body:not([data-insight-id]) #featured-article.flux-card .flux-cover img {
+          display:block; width:100%; height:auto; max-height:none;
+          aspect-ratio:auto; object-fit:contain; object-position:center;
+          border-radius:12px;
         }
-        body:not([data-insight-id]) #featured-article.flux-card #featured-title { max-width: min(65%,17ch); }
+        body:not([data-insight-id]) #featured-article.flux-card #featured-title {
+          width:100%; max-width:none; min-width:0;
+          font-size:clamp(1.85rem,3.1vw,3.05rem); line-height:1.12;
+          overflow-wrap:normal; word-break:normal; text-wrap:pretty;
+        }
+        body:not([data-insight-id]) #featured-article.flux-card #featured-excerpt {
+          max-width:none; min-width:0;
+        }
       }
       @media (max-width:799px) {
         body:not([data-insight-id]) .flux-card .flux-cover { margin: calc(-1 * clamp(20px,4vw,54px)) calc(-1 * clamp(20px,4vw,54px)) 0; }
