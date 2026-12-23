@@ -49,7 +49,7 @@ function upsertCanonical(html, canonicalUrl) {
 }
 
 const setJsonLd = (html, data) => {
-  const json = JSON.stringify(data);
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const scriptTag = `<script id="ld-json" type="application/ld+json">${json}</script>`;
   if (/<script id="ld-json"[^>]*>.*<\/script>/.test(html)) {
     return html.replace(/<script id="ld-json"[^>]*>.*<\/script>/, scriptTag);
@@ -83,7 +83,7 @@ const generateArticlePage = (indexHtml, insight, site) => {
   const siteUrl = site.url || "";
   const defaultDescription = site.defaultDescription || "";
   const imagePath = insight.image || "assets/default.jpg";
-  const absoluteImage = `${siteUrl}/${imagePath.replace(/^\//, "")}`;
+  const absoluteImage = new URL(imagePath, `${siteUrl}/`).href;
   const canonicalUrl = `${siteUrl}/p/${insight.id}.html`;
   const title = `${insight.title} — ${site.name}`;
   const description = insight.excerpt || defaultDescription;
@@ -106,6 +106,9 @@ const generateArticlePage = (indexHtml, insight, site) => {
   page = setMetaProperty(page, "og:description", description);
   page = setMetaProperty(page, "og:image", absoluteImage);
   page = setMetaProperty(page, "og:url", canonicalUrl);
+  page = setMetaProperty(page, "og:site_name", site.name);
+  page = setMetaProperty(page, "og:locale", "ms_MY");
+  if (insight.publishedAt) page = setMetaProperty(page, "article:published_time", insight.publishedAt);
 
   page = setMetaName(page, "twitter:card", "summary_large_image");
   page = setMetaName(page, "twitter:title", title);
@@ -117,8 +120,12 @@ const generateArticlePage = (indexHtml, insight, site) => {
     "@type": "Article",
     headline: insight.title,
     description,
-    image: [absoluteImage],
-    author: { "@type": "Person", name: site.author.name, url: site.author.url },
+    image: insight.image ? [absoluteImage] : undefined,
+    inLanguage: "ms",
+    datePublished: insight.publishedAt || undefined,
+    author: insight.id === "dua-dunia-satu-meja"
+      ? { "@type": "Organization", name: "Rebel Insights Editorial" }
+      : { "@type": "Person", name: site.author.name, url: site.author.url },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: canonicalUrl,
     url: canonicalUrl
@@ -142,13 +149,12 @@ const generateIndexPage = () => `<!doctype html>
 `;
 
 const generateSitemap = (siteUrl, insights) => {
-  const today = new Date().toISOString().split("T")[0];
   const urls = [
     `${siteUrl}/`,
     ...insights.map((insight) => `${siteUrl}/p/${insight.id}.html`)
   ];
   const items = urls
-    .map((loc) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`)
+    .map((loc) => `  <url><loc>${escapeAttr(loc)}</loc></url>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
 };
@@ -181,6 +187,7 @@ const run = async () => {
 
   await fs.writeFile(path.join(OUTPUT_DIR, "index.html"), generateIndexPage(), "utf8");
 
+  await fs.writeFile(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`, "utf8");
   const sitemap = generateSitemap(site.url, insights);
   await fs.writeFile(path.join(ROOT, "sitemap.xml"), sitemap, "utf8");
 
