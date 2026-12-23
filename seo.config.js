@@ -5,5 +5,5 @@ window.SITE = {
     name: "Afdzal Salimi",
     url: "https://afdzalsalimi.my"
   },
-  defaultDescription: "Fikir. Tulis. Gegarkan. Catatan untuk mereka yang masih mahu berfikir."
+  defaultDescription: "Rebel Insight oleh Afdzal Salimi: catatan tentang manusia, teknologi, masyarakat dan idea untuk direnungkan dari pelbagai sudut pandang."
 };

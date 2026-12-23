@@ -89,9 +89,7 @@ const updateSEO = (insight) => {
   const title = insight && insight.title ? `${insight.title} — ${siteName}` : siteName;
   const description = insight && insight.excerpt ? safeText(insight.excerpt) : defaultDescription;
   const canonical = insight && insight.id ? `${siteUrl}/p/${encodeURIComponent(insight.id)}.html` : `${siteUrl}/`;
-  const imageUrl = insight && insight.image
-    ? `${siteUrl}/${insight.image.replace(/^\//, "")}`
-    : `${siteUrl}/assets/default.jpg`;
+  const imageUrl = new URL(insight?.image || "assets/default.jpg", `${siteUrl}/`).href;
 
   document.title = title;
 
@@ -118,6 +116,9 @@ const updateSEO = (insight) => {
   setMeta("property", "og:description", description);
   setMeta("property", "og:image", imageUrl);
   setMeta("property", "og:url", canonical);
+  setMeta("property", "og:site_name", siteName);
+  setMeta("property", "og:locale", "ms_MY");
+  if (insight?.publishedAt) setMeta("property", "article:published_time", insight.publishedAt);
 
   // Twitter
   setMeta("name", "twitter:card", "summary_large_image");
@@ -132,9 +133,11 @@ const updateSEO = (insight) => {
     headline: insight && insight.title ? insight.title : siteName,
     description,
     image: insight && insight.image ? [imageUrl] : undefined,
-    author: site.author
-      ? { "@type": "Person", name: site.author.name, url: site.author.url }
-      : undefined,
+    inLanguage: "ms",
+    datePublished: insight?.publishedAt || undefined,
+    author: insight?.id === "dua-dunia-satu-meja"
+      ? { "@type": "Organization", name: "Rebel Insights Editorial" }
+      : site.author ? { "@type": "Person", name: site.author.name, url: site.author.url } : undefined,
     publisher: { "@type": "Organization", name: siteName },
     mainEntityOfPage: canonical,
     url: canonical
