@@ -109,6 +109,7 @@ const generateArticlePage = (indexHtml, insight, site) => {
   page = setMetaProperty(page, "og:site_name", site.name);
   page = setMetaProperty(page, "og:locale", "ms_MY");
   if (insight.publishedAt) page = setMetaProperty(page, "article:published_time", insight.publishedAt);
+  if (insight.imageAlt) page = setMetaProperty(page, "og:image:alt", insight.imageAlt);
 
   page = setMetaName(page, "twitter:card", "summary_large_image");
   page = setMetaName(page, "twitter:title", title);
@@ -123,7 +124,9 @@ const generateArticlePage = (indexHtml, insight, site) => {
     image: insight.image ? [absoluteImage] : undefined,
     inLanguage: "ms",
     datePublished: insight.publishedAt || undefined,
-    author: insight.id === "dua-dunia-satu-meja"
+    author: insight.author
+      ? { "@type": "Organization", name: insight.author }
+      : insight.id === "dua-dunia-satu-meja"
       ? { "@type": "Organization", name: "Rebel Insights Editorial" }
       : { "@type": "Person", name: site.author.name, url: site.author.url },
     publisher: { "@type": "Organization", name: site.name },
@@ -132,6 +135,21 @@ const generateArticlePage = (indexHtml, insight, site) => {
   };
 
   page = setJsonLd(page, ld);
+  // Opt-in static content uses the same markup as the client, for search crawlers
+  // and readers without JavaScript. Existing article layouts are unchanged.
+  if (insight.preRender) {
+    const renderParagraph = (text) => {
+      if (text.startsWith('<blockquote class="pull-quote">')) return text;
+      if (text.startsWith("### ")) return `<h3>${text.slice(4)}</h3>`;
+      if (text.startsWith("## ")) return `<h2>${text.slice(3)}</h2>`;
+      return `<p>${text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
+    };
+    page = page.replace('<h1 id="featured-title"></h1>', () => `<h1 id="featured-title">${escapeAttr(insight.title)}</h1>`);
+    page = page.replace('<div class="article-tags" id="featured-tags"></div>', () => `<div class="article-tags" id="featured-tags">${escapeAttr(insight.tags.join(" · "))}</div>`);
+    page = page.replace('<p id="featured-excerpt"></p>', () => `<p id="featured-excerpt">${escapeAttr(description)}</p>`);
+    page = page.replace('<div id="featured-body" class="article-body is-hidden"></div>', () => `<div id="featured-body" class="article-body">${insight.body.map(renderParagraph).join("")}</div>`);
+    page = page.replace('class="cta" type="button" id="featured-cta"', 'class="cta is-hidden" type="button" id="featured-cta"');
+  }
   return page;
 };
 
