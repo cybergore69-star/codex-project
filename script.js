@@ -119,6 +119,7 @@ const updateSEO = (insight) => {
   setMeta("property", "og:site_name", siteName);
   setMeta("property", "og:locale", "ms_MY");
   if (insight?.publishedAt) setMeta("property", "article:published_time", insight.publishedAt);
+  if (insight?.imageAlt) setMeta("property", "og:image:alt", insight.imageAlt);
 
   // Twitter
   setMeta("name", "twitter:card", "summary_large_image");
@@ -135,7 +136,9 @@ const updateSEO = (insight) => {
     image: insight && insight.image ? [imageUrl] : undefined,
     inLanguage: "ms",
     datePublished: insight?.publishedAt || undefined,
-    author: insight?.id === "dua-dunia-satu-meja"
+    author: insight?.author
+      ? { "@type": "Organization", name: insight.author }
+      : insight?.id === "dua-dunia-satu-meja"
       ? { "@type": "Organization", name: "Rebel Insights Editorial" }
       : site.author ? { "@type": "Person", name: site.author.name, url: site.author.url } : undefined,
     publisher: { "@type": "Organization", name: siteName },
@@ -203,7 +206,7 @@ const renderFeatured = (insight) => {
     featuredImage.src = toPageAssetPath(insight.image);
     featuredImage.alt = insight.id === "john-lennon-imagine-keberanian-membayangkan-damai"
       ? "Afdzal bersama patung The Beatles di Liverpool"
-      : insight.title;
+      : insight.imageAlt || insight.title;
     featuredImage.classList.remove("is-hidden");
   } else {
     featuredImage.removeAttribute("src");
